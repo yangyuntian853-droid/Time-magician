@@ -1,0 +1,34 @@
+{
+  "edge": {
+    "total_s": 79.56,
+    "protected_frames": 48,
+    "added_pixels": 16040,
+    "patchmatch_pixels": 52805,
+    "ai_pixels": 74567,
+    "times": {
+      "fast": 0.874,
+      "fine": 4.181,
+      "ai": 54.422
+    },
+    "dark_pixels_original": 89,
+    "fast_dark_pixels": 0,
+    "fine_dark_pixels": 0,
+    "ai_dark_pixels": 0
+  },
+  "sam": {
+    "total_s": 122.06,
+    "protected_frames": 48,
+    "added_pixels": 17458,
+    "patchmatch_pixels": 31085,
+    "ai_pixels": 68886,
+    "times": {
+      "fast": 1.687,
+      "fine": 4.677,
+      "ai": 55.441
+    },
+    "dark_pixels_original": 89,
+    "fast_dark_pixels": 0,
+    "fine_dark_pixels": 0,
+    "ai_dark_pixels": 0
+  }
+}

@@ -1,0 +1,646 @@
+{
+  "opencv": "5.1.0",
+  "numpy": "2.3.5",
+  "station": {
+    "summary": {
+      "identity": {
+        "mean_frame_mae": 20.344,
+        "visible_coverage_pct": 99.761,
+        "hole_coverage_pct": 96.842
+      },
+      "similarity": {
+        "mean_frame_mae": 8.355,
+        "visible_coverage_pct": 98.92,
+        "hole_coverage_pct": 92.482
+      },
+      "homography": {
+        "mean_frame_mae": 6.716,
+        "visible_coverage_pct": 98.817,
+        "hole_coverage_pct": 91.504
+      },
+      "cap8": {
+        "mean_frame_mae": 6.686,
+        "visible_coverage_pct": 96.853,
+        "hole_coverage_pct": 78.62,
+        "paired_full_mae": 6.716
+      },
+      "cap16": {
+        "mean_frame_mae": 6.666,
+        "visible_coverage_pct": 98.317,
+        "hole_coverage_pct": 87.219,
+        "paired_full_mae": 6.724
+      }
+    },
+    "frames": [
+      {
+        "frame": 1,
+        "visible": 63503,
+        "hole": 847,
+        "common": 62068,
+        "identity": {
+          "mae": 25.0902,
+          "visible_coverage_pct": 98.72,
+          "hole_supported": 558,
+          "sources": 42
+        },
+        "similarity": {
+          "mae": 8.1873,
+          "visible_coverage_pct": 99.05,
+          "hole_supported": 338,
+          "sources": 42
+        },
+        "homography": {
+          "mae": 5.6049,
+          "visible_coverage_pct": 99.09,
+          "hole_supported": 250,
+          "sources": 42
+        },
+        "cap8": {
+          "mae": 5.2668,
+          "paired_full_mae": 5.5696,
+          "hole_supported": 95,
+          "visible_coverage_pct": 97.29
+        },
+        "cap16": {
+          "mae": 5.4006,
+          "paired_full_mae": 5.5839,
+          "hole_supported": 180,
+          "visible_coverage_pct": 98.94
+        }
+      },
+      {
+        "frame": 9,
+        "visible": 62783,
+        "hole": 1567,
+        "common": 62392,
+        "identity": {
+          "mae": 19.0109,
+          "visible_coverage_pct": 99.38,
+          "hole_supported": 1012,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 6.9787,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 932,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 5.5878,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 845,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 4.9675,
+          "paired_full_mae": 5.6063,
+          "hole_supported": 221,
+          "visible_coverage_pct": 97.06
+        },
+        "cap16": {
+          "mae": 5.0863,
+          "paired_full_mae": 5.5934,
+          "hole_supported": 346,
+          "visible_coverage_pct": 99.04
+        }
+      },
+      {
+        "frame": 17,
+        "visible": 62044,
+        "hole": 2306,
+        "common": 62037,
+        "identity": {
+          "mae": 18.3514,
+          "visible_coverage_pct": 99.99,
+          "hole_supported": 1816,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 6.0689,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 1739,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 4.3993,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 1646,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 4.0377,
+          "paired_full_mae": 4.4026,
+          "hole_supported": 985,
+          "visible_coverage_pct": 98.89
+        },
+        "cap16": {
+          "mae": 4.0461,
+          "paired_full_mae": 4.3993,
+          "hole_supported": 1401,
+          "visible_coverage_pct": 100.0
+        }
+      },
+      {
+        "frame": 25,
+        "visible": 59674,
+        "hole": 4676,
+        "common": 57965,
+        "identity": {
+          "mae": 16.2614,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 4186,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 5.6467,
+          "visible_coverage_pct": 97.34,
+          "hole_supported": 4079,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 3.8988,
+          "visible_coverage_pct": 97.14,
+          "hole_supported": 4026,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 4.2123,
+          "paired_full_mae": 3.8877,
+          "hole_supported": 3346,
+          "visible_coverage_pct": 93.83
+        },
+        "cap16": {
+          "mae": 3.9425,
+          "paired_full_mae": 3.8981,
+          "hole_supported": 3776,
+          "visible_coverage_pct": 96.91
+        }
+      },
+      {
+        "frame": 32,
+        "visible": 38534,
+        "hole": 25816,
+        "common": 38037,
+        "identity": {
+          "mae": 18.1424,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 25326,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 8.9646,
+          "visible_coverage_pct": 98.83,
+          "hole_supported": 24678,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 7.8969,
+          "visible_coverage_pct": 98.71,
+          "hole_supported": 24531,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 8.0481,
+          "paired_full_mae": 8.0356,
+          "hole_supported": 22067,
+          "visible_coverage_pct": 96.57
+        },
+        "cap16": {
+          "mae": 8.1007,
+          "paired_full_mae": 7.9836,
+          "hole_supported": 23179,
+          "visible_coverage_pct": 97.28
+        }
+      },
+      {
+        "frame": 37,
+        "visible": 37865,
+        "hole": 26485,
+        "common": 37800,
+        "identity": {
+          "mae": 21.8134,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 25995,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 10.9037,
+          "visible_coverage_pct": 99.88,
+          "hole_supported": 25975,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 9.6021,
+          "visible_coverage_pct": 99.83,
+          "hole_supported": 25763,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 9.7113,
+          "paired_full_mae": 9.4872,
+          "hole_supported": 22061,
+          "visible_coverage_pct": 98.9
+        },
+        "cap16": {
+          "mae": 9.7242,
+          "paired_full_mae": 9.5869,
+          "hole_supported": 24698,
+          "visible_coverage_pct": 99.68
+        }
+      },
+      {
+        "frame": 43,
+        "visible": 35652,
+        "hole": 28698,
+        "common": 35226,
+        "identity": {
+          "mae": 21.6566,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 28206,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 10.2299,
+          "visible_coverage_pct": 99.02,
+          "hole_supported": 26990,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 8.6271,
+          "visible_coverage_pct": 98.81,
+          "hole_supported": 26817,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 8.8458,
+          "paired_full_mae": 8.6247,
+          "hole_supported": 23373,
+          "visible_coverage_pct": 97.02
+        },
+        "cap16": {
+          "mae": 8.678,
+          "paired_full_mae": 8.6358,
+          "hole_supported": 25894,
+          "visible_coverage_pct": 98.26
+        }
+      },
+      {
+        "frame": 48,
+        "visible": 34814,
+        "hole": 29536,
+        "common": 33752,
+        "identity": {
+          "mae": 22.4289,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 29045,
+          "sources": 42
+        },
+        "similarity": {
+          "mae": 9.8598,
+          "visible_coverage_pct": 97.24,
+          "hole_supported": 26184,
+          "sources": 42
+        },
+        "homography": {
+          "mae": 8.112,
+          "visible_coverage_pct": 96.96,
+          "hole_supported": 25864,
+          "sources": 42
+        },
+        "cap8": {
+          "mae": 8.3976,
+          "paired_full_mae": 8.1146,
+          "hole_supported": 22142,
+          "visible_coverage_pct": 95.26
+        },
+        "cap16": {
+          "mae": 8.348,
+          "paired_full_mae": 8.1116,
+          "hole_supported": 25129,
+          "visible_coverage_pct": 96.43
+        }
+      }
+    ]
+  },
+  "coast": {
+    "summary": {
+      "identity": {
+        "mean_frame_mae": 2.533,
+        "visible_coverage_pct": 100.0,
+        "hole_coverage_pct": 100.0
+      },
+      "similarity": {
+        "mean_frame_mae": 2.532,
+        "visible_coverage_pct": 100.0,
+        "hole_coverage_pct": 100.0
+      },
+      "homography": {
+        "mean_frame_mae": 2.529,
+        "visible_coverage_pct": 100.0,
+        "hole_coverage_pct": 100.0
+      },
+      "cap8": {
+        "mean_frame_mae": 2.536,
+        "visible_coverage_pct": 95.899,
+        "hole_coverage_pct": 100.0,
+        "paired_full_mae": 2.561
+      },
+      "cap16": {
+        "mean_frame_mae": 2.514,
+        "visible_coverage_pct": 99.92,
+        "hole_coverage_pct": 100.0,
+        "paired_full_mae": 2.529
+      }
+    },
+    "frames": [
+      {
+        "frame": 1,
+        "visible": 64350,
+        "hole": 0,
+        "common": 64350,
+        "identity": {
+          "mae": 2.7929,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 0,
+          "sources": 42
+        },
+        "similarity": {
+          "mae": 2.7931,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 0,
+          "sources": 42
+        },
+        "homography": {
+          "mae": 2.7974,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 0,
+          "sources": 42
+        },
+        "cap8": {
+          "mae": 2.7779,
+          "paired_full_mae": 2.8584,
+          "hole_supported": 0,
+          "visible_coverage_pct": 94.15
+        },
+        "cap16": {
+          "mae": 2.8418,
+          "paired_full_mae": 2.7974,
+          "hole_supported": 0,
+          "visible_coverage_pct": 100.0
+        }
+      },
+      {
+        "frame": 9,
+        "visible": 61269,
+        "hole": 3081,
+        "common": 61269,
+        "identity": {
+          "mae": 2.7982,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 3081,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 2.7911,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 3081,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 2.7832,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 3081,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 2.8852,
+          "paired_full_mae": 3.0282,
+          "hole_supported": 3081,
+          "visible_coverage_pct": 87.59
+        },
+        "cap16": {
+          "mae": 2.6617,
+          "paired_full_mae": 2.7876,
+          "hole_supported": 3081,
+          "visible_coverage_pct": 99.84
+        }
+      },
+      {
+        "frame": 17,
+        "visible": 55052,
+        "hole": 9298,
+        "common": 55052,
+        "identity": {
+          "mae": 3.1529,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 9298,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 3.1504,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 9298,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 3.1396,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 9298,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 3.1268,
+          "paired_full_mae": 3.1396,
+          "hole_supported": 9298,
+          "visible_coverage_pct": 100.0
+        },
+        "cap16": {
+          "mae": 3.1415,
+          "paired_full_mae": 3.1396,
+          "hole_supported": 9298,
+          "visible_coverage_pct": 100.0
+        }
+      },
+      {
+        "frame": 25,
+        "visible": 49087,
+        "hole": 15263,
+        "common": 49087,
+        "identity": {
+          "mae": 3.0709,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 15263,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 3.072,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 15263,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 3.0703,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 15263,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 3.1333,
+          "paired_full_mae": 3.0703,
+          "hole_supported": 15263,
+          "visible_coverage_pct": 100.0
+        },
+        "cap16": {
+          "mae": 3.0832,
+          "paired_full_mae": 3.0703,
+          "hole_supported": 15263,
+          "visible_coverage_pct": 100.0
+        }
+      },
+      {
+        "frame": 32,
+        "visible": 43068,
+        "hole": 21282,
+        "common": 43068,
+        "identity": {
+          "mae": 2.9433,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 21282,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 2.9437,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 21282,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 2.9433,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 21282,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 2.8892,
+          "paired_full_mae": 2.9433,
+          "hole_supported": 21282,
+          "visible_coverage_pct": 100.0
+        },
+        "cap16": {
+          "mae": 2.9391,
+          "paired_full_mae": 2.9433,
+          "hole_supported": 21282,
+          "visible_coverage_pct": 100.0
+        }
+      },
+      {
+        "frame": 37,
+        "visible": 40637,
+        "hole": 23713,
+        "common": 40637,
+        "identity": {
+          "mae": 2.0496,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 23713,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 2.0463,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 23713,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 2.0453,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 23713,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 2.0133,
+          "paired_full_mae": 2.0453,
+          "hole_supported": 23713,
+          "visible_coverage_pct": 100.0
+        },
+        "cap16": {
+          "mae": 2.0197,
+          "paired_full_mae": 2.0453,
+          "hole_supported": 23713,
+          "visible_coverage_pct": 100.0
+        }
+      },
+      {
+        "frame": 43,
+        "visible": 45382,
+        "hole": 18968,
+        "common": 45382,
+        "identity": {
+          "mae": 1.8531,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 18968,
+          "sources": 37
+        },
+        "similarity": {
+          "mae": 1.8541,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 18968,
+          "sources": 37
+        },
+        "homography": {
+          "mae": 1.8523,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 18968,
+          "sources": 37
+        },
+        "cap8": {
+          "mae": 1.7638,
+          "paired_full_mae": 1.8031,
+          "hole_supported": 18968,
+          "visible_coverage_pct": 90.45
+        },
+        "cap16": {
+          "mae": 1.8254,
+          "paired_full_mae": 1.8488,
+          "hole_supported": 18968,
+          "visible_coverage_pct": 99.52
+        }
+      },
+      {
+        "frame": 48,
+        "visible": 49455,
+        "hole": 14895,
+        "common": 49455,
+        "identity": {
+          "mae": 1.6015,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 14895,
+          "sources": 42
+        },
+        "similarity": {
+          "mae": 1.6022,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 14895,
+          "sources": 42
+        },
+        "homography": {
+          "mae": 1.6036,
+          "visible_coverage_pct": 100.0,
+          "hole_supported": 14895,
+          "sources": 42
+        },
+        "cap8": {
+          "mae": 1.6956,
+          "paired_full_mae": 1.6024,
+          "hole_supported": 14895,
+          "visible_coverage_pct": 95.0
+        },
+        "cap16": {
+          "mae": 1.6014,
+          "paired_full_mae": 1.6036,
+          "hole_supported": 14895,
+          "visible_coverage_pct": 100.0
+        }
+      }
+    ]
+  }
+}
