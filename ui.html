@@ -75,6 +75,20 @@ dialog::backdrop{background:#05070bba;backdrop-filter:blur(4px)}dialog h2{font-s
 @media(max-width:890px){.grid{display:flex;align-items:stretch}.wrap{max-width:720px}aside{gap:10px}#explain{padding:8px 12px}.toolbar .title h2{max-width:38vw}}
 @media(max-width:600px){#tools{padding:7px 6px;gap:1px;justify-content:space-around}#tools button{font-size:12px;padding:0 6px}#at{display:none}#explain{font-size:12px}.title h2{font-size:15px}.toolbar .tag{display:none}.top .btn{padding:0 8px}#content{gap:9px}.top .actions{gap:4px}.top h1{font-size:15px}.top #help{padding:0 2px}.top .btn svg{width:14px}.footer{font-size:11px}}
 @media(max-width:600px){#tools{display:grid;grid-template-columns:repeat(5,1fr);gap:0}#tools button{padding:0 1px;font-size:11px}#tools .grow{display:none}}
+#repairBar{padding:12px 16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#repairBar .segment{flex:1;min-width:210px;max-width:370px}
+#repairBar .sub{margin-left:auto}
+#repairBar .segment button{height:30px}
+#enableModes{accent-color:var(--mint)}
+@media(max-width:630px){#repairBar{gap:6px;padding:8px 12px}#repairBar .sub{width:100%}}
+#repairBar .segment{max-width:475px;flex-wrap:wrap}
+#repairBar .segment button{min-width:49px}
+#manual label{display:flex;align-items:center;gap:6px;font-size:13px;color:#d5dbe4}
+#manual input{accent-color:var(--mint)}
+#advanced{display:grid;gap:9px}
+#protectMode.on{color:#d7bbff;border-color:#886ca6}
+#tools button{padding:0 9px}
+@media(max-width:630px){#repairBar .segment{min-width:100%}#tools button{padding:0 6px}}
 </style></head>
 <body><header class="top"><div class="wrap between"><div class="flex logo"><svg viewBox="0 0 40 40" fill="none" stroke="#77e8c3" stroke-linecap="round" stroke-width="3.5"><path d="M6 15a15 15 0 1 1 0 11M2 20h11"/><path d="M20 10v11l7 4" stroke="#f3f8f6"/><circle cx="20" cy="21" r="1.5" fill="white" stroke="#fff"/></svg><h1>时间魔术师</h1><span class="beta">AI LAB</span></div>
 
@@ -88,8 +102,12 @@ dialog::backdrop{background:#05070bba;backdrop-filter:blur(4px)}dialog h2{font-s
 <div class="grid">
 <div id="content">
 <div class="panel">
-<div class="flex" id="tools"><button data-view="original">原片</button><button data-view="mask">分割叠加</button><button data-view="both">蒙版对比</button><button data-view="clean">背景修复</button><button data-view="effect" class="on">变速成片</button><div class="grow hideSm"></div><span class="mono" id="frameInfo"></span></div>
+<div class="flex" id="tools"><button data-view="original">原片</button><button data-view="mask">分割叠加</button><button data-view="both">蒙版对比</button><button data-view="layers" id="showLayers" hidden>残影与保护</button><button data-view="depth" id="showDepth" hidden>相对深度</button><button data-view="clean">背景修复</button><button data-view="effect" class="on">变速成片</button><div class="grow hideSm"></div><span class="mono" id="frameInfo"></span></div>
 <div id="frame"><canvas id="out" width="832" height="468"></canvas></div>
+<div id="repairBar" hidden>
+<strong>背景修复</strong><div class="segment">
+<button data-repair="base">中值</button><button data-repair="fast">快速</button><button data-repair="fine">精细</button><button data-repair="ai" id="showAI" hidden>ProPainter</button><button data-repair="compare">三屏对比</button></div>
+<span class="sub" id="repairInfo"></span></div>
 <div id="transport" class="flex"><button id="play" aria-label="播放或暂停"></button><span class="mono time" id="stamp"></span><input type="range" id="seek" step="1" min="0" max="47" value="0" aria-label="原片帧"><span class="sub" id="at"></span><button id="back" data-icon="start" title="从头播放"></button></div>
 </div>
 <div class="panel flex" id="explain"><span data-icon="layers"></span><div><div id="tip" style="font-weight:600"></div><div class="note" id="more"></div></div></div>
@@ -99,8 +117,15 @@ dialog::backdrop{background:#05070bba;backdrop-filter:blur(4px)}dialog h2{font-s
 <div class="segment" id="model"><button data-key="edge">EdgeTAM</button><button data-key="sam">SAM 2.1 Tiny</button></div>
 <div class="card flex"><div><span class="sub">非空蒙版</span><b id="coverage">—</b></div><div><span class="sub">推理用时</span><b id="secs">—</b></div><div><span class="sub">当前面积</span><b id="area">—</b></div></div>
 <div id="manual" hidden>
+<div class="segment"><button id="subjectMode" class="on">变速目标</button><button id="protectMode">保护前景</button></div>
 <div class="between"><span id="goal">点选或拖框</span><div id="chips"><button id="min">排除点</button><button id="clear">清空</button></div></div>
 <div class="note" id="prompt"></div>
+<label><input type="checkbox" id="enableModes" checked> 残影检测 · 自适应轮廓 · PatchMatch</label>
+<div id="advanced">
+<label><input type="checkbox" id="depthMode"> 自动深度分层</label>
+<label><input type="checkbox" id="aiMode"> ProPainter 补全 · 仅限非商业</label>
+<span class="sub" id="guardStatus"></span>
+</div>
 <button id="run" class="btn fullwidth" data-icon="scan">运行所选模型</button>
 </div>
 <div class="slab between"><h2>目标时间</h2><button id="normal" class="quiet" data-icon="undo">还原</button></div>
@@ -117,7 +142,9 @@ dialog::backdrop{background:#05070bba;backdrop-filter:blur(4px)}dialog h2{font-s
 <p><strong>示例来源</strong>　上一版原创动画导出的 MP4，截取 4 秒。两套模型使用第 25 帧的同一个框和三个前景点，各自向前、向后追踪。模型只读取视频帧，没有访问动画图层。</p>
 <p><strong>判断分割效果</strong>　切到蒙版对比，查看白色轮廓。非空帧数不代表准确率。用时包含模型加载、输入处理和追踪，不含网页显示及合成。</p>
 <p><strong>剪辑</strong>　选择模型，调整目标方向、速度或取帧。背景继续正放，超出范围的取帧会循环。导出始终保存无标注、无声音的变速成片。</p>
-<p><strong>自己的视频</strong>　双击项目文件夹内的「启动双模型.command」，在弹出的网页导入固定机位视频。先暂停选帧，再点击或拖框，补点后运行。可换模型沿用同一组提示。每次处理一个目标，取前 4 秒，最多 48 帧。</p>
+<p><strong>背景修复</strong>　快速模式对齐并融合参考帧，精细模式增加光流和亮度修正。精细模式使用 PatchMatch 填补缺口。可选 ProPainter 以低分辨率运行，仅限非商业。三屏显示同一时刻的局部放大，导出仍使用最后单选的修复模式与当前变速设置。配准失败时回退原算法。</p>
+<p><strong>图层</strong>　先选变速目标，再点「保护前景」独立框选一个需保留的对象。选择自动深度分层还可保护更近的区域。「残影与保护」用橙色标出补选像素，紫色表示保护范围。</p>
+<p><strong>自己的视频</strong>　在项目目录运行 zsh 启动双模型.command，在弹出的网页导入固定机位视频。先暂停选帧，再点击或拖框，补点后运行。可换模型沿用同一组提示。每次处理一个目标，取前 4 秒，最多 48 帧。</p>
 <button class="btn main" id="ok">知道了</button></dialog>
 <div id="toast" hidden role="status"></div>
 <script>
@@ -149,6 +176,25 @@ all('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',ic(el.dataset.
 const TOKEN='__TOKEN__',live=!!TOKEN, SAMPLE=/*SAMPLE*/null,can=$('out'),ctx=can.getContext('2d',{alpha:false});
 const names={edge:'EdgeTAM',sam:'SAM 2.1 Tiny'},clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 let source,imgs=[],results={},key='edge',view='effect',frame=0,w,h,n,fps,rate=1,dir=-1,lastDir=-1,bias=0,running=false,last=0,selecting=false,startPoint=null,negative=false,info,toastId,abort,rendered,saved='',ext='',sample=true,dragged=false,oldPlay=false;
+let repairMode='fast',compareRepair=false;
+const repairNames={base:'中值',fast:'快速',fine:'精细',ai:'ProPainter'};
+const blankPrompt=()=>({seed:frame,box:null,labels:[],points:[]});
+let protecting=false,guardInfo=blankPrompt();
+const chosen=()=>protecting?guardInfo:info,marked=p=>!!(p.box||p.labels.includes(1));
+function switchPrompt(protect){
+ protecting=protect;negative=false;play(false);
+ if(protect)$('enableModes').checked=true;
+ if(marked(chosen()))frame=chosen().seed;
+ setView('original')
+}
+$('protectMode').onclick=()=>switchPrompt(true);
+$('subjectMode').onclick=()=>switchPrompt(false);
+$('enableModes').onchange=()=>{
+ if(!$('enableModes').checked){
+  protecting=false;guardInfo=blankPrompt();$('depthMode').checked=$('aiMode').checked=false;
+ }
+ show()
+};
 const cur=()=>results[key],target=()=>((Math.floor(frame*dir*rate+bias)%n)+n)%n;
 function tell(x){clearTimeout(toastId);$('toast').textContent=x;$('toast').hidden=false;toastId=setTimeout(()=>$('toast').hidden=true,4000)}
 function play(v){running=v;last=performance.now();$('play').innerHTML=ic(v?'pause':'play')}
@@ -158,11 +204,34 @@ function range(id,v){let e=$(id);e.value=v;e.style.setProperty('--v',v*100/(n-1)
 function resetSpeed(){rate=1;dir=lastDir=-1;bias=n-1}
 function fmt(i){return (i/fps).toFixed(2)+'s'}
 function timeChange(d,s){let z=target();dir=d;rate=s;if(d)lastDir=d;bias=z-frame*dir*rate;setView('effect')}
-function setView(v){view=v;show()}
+function setView(v){view=v;compareRepair=false;show()}
+all('[data-repair]').forEach(b=>b.onclick=()=>{
+ const value=b.dataset.repair;
+ compareRepair=value==='compare';
+ if(!compareRepair)repairMode=value;
+ if(compareRepair||view!=='effect')view='clean';
+ show()
+});
 function show(){
  let L=cur(),both=results.edge&&results.sam;
  if(!L&&view!=='original')view='original';if(!both&&view==='both')view=L?'mask':'original';
+ $('showLayers').hidden=!L?.layers;
+ $('showDepth').hidden=!L?.depth;
+ $('showAI').hidden=!L?.repairs?.ai;
+ if(view==='layers'&&!L?.layers||view==='depth'&&!L?.depth)view=L?'mask':'original';
+ if(repairMode==='ai'&&!L?.repairs?.ai)repairMode='fine';
+ $('advanced').hidden=!$('enableModes').checked;
+ $('protectMode').classList.toggle('on',protecting);
+ $('subjectMode').classList.toggle('on',!protecting);
+ $('guardStatus').textContent=marked(guardInfo)?'保护前景已选 · 第 '+(guardInfo.seed+1)+' 帧，将单独追踪':'可独立框选一个前景对象';
  $('save').disabled=!L;
+ $('repairBar').hidden=!L?.repairs;
+ if(!L?.repairs||view!=='clean')compareRepair=false;
+ if(L?.repairs){
+  active('[data-repair]','repair',compareRepair?'compare':repairMode);
+  const mode=L.repairs[repairMode];
+  $('repairInfo').textContent=compareRepair?'局部对比 · 成片使用'+repairNames[repairMode]:mode?'修复用时 '+mode.seconds.toFixed(2)+' s':'全片共用一张背景';
+ }
  all('[data-view]').forEach(b=>b.disabled=b.dataset.view==='both'?!both:b.dataset.view!=='original'&&!L);
  active('[data-view]','view',view);active('[data-key]','key',key);active('[data-dir]','dir',dir);active('[data-r]','r',dir?rate:-1);
  $('rate').textContent=dir?rate+'×':'定格';
@@ -170,16 +239,21 @@ function show(){
  $('coverage').textContent=L?L.found+'/'+n:'—';$('secs').textContent=L?L.elapsed.toFixed(2)+'s':'—';
  $('run').disabled=!(info.box||info.labels.includes(1));
  $('run').textContent='运行 '+names[key];
- $('prompt').textContent='第 '+(info.seed+1)+' 帧 · '+(info.box?'1 个框 · ':'')+info.points.length+' 个点。点击添加前景点，拖动框选。';
+ const prompt=chosen();
+ $('prompt').textContent=(protecting?'保护前景':'变速目标')+' · '+(marked(prompt)?'第 '+(prompt.seed+1)+' 帧 · '+(prompt.box?'1 个框 · ':'')+prompt.points.length+' 个点':'在原片中点击或框选');
  $('goal').textContent=negative?'点击排除背景':'原片中点选或拖框';
  $('min').style.color=negative?'#ff9778':'';
  $('state').textContent=live?'本机推理 · CPU':'离线体验 · 真实推理回放';
  $('foot').textContent=live?'换目标前请清空提示。两个模型分别运行后可对比。':'切换模型可马上体验两组追踪结果。导入自己的素材请启动本机推理版。';
- let tips={original:['原始视频',live?'点击或拖框指定目标。换帧后重新点选会从新帧开始。':'示例来自原片解码帧，尚未做变速。'],
- mask:[names[key]+' · 前景覆盖','高亮区域来自模型原始逐帧预测，边缘可能轻微抖动。'],
+ let tips={layers:['橙色 · 自动补选　紫色 · 保护区域','保护层在合成时使用当前原片，优先于变速目标。'],
+ depth:['相对深度 · 越亮越近','Depth Anything V2 Small 逐帧估计。亮度表示相对远近，不表示实际距离。'],
+ original:['原始视频',live?'点击或拖框指定目标。换帧后重新点选会从新帧开始。':'示例来自原片解码帧，尚未做变速。'],
+ mask:[names[key]+' · 前景覆盖','高亮区域是用于合成的目标蒙版，边缘可能轻微抖动。'],
  both:['同一帧 · 两个模型','上方是 EdgeTAM，下方是 SAM 2.1 Tiny。白色表示选中目标，可暂停拖动进度条检查边缘。'],
  clean:['移除当前目标','使用其他帧未被遮挡的像素估算背景，始终被遮挡的区域用邻近像素填补。'],
  effect:['只改变目标的时间','背景保持原速。'+(dir===0?'目标锁在所选帧。':dir<0?'目标沿原轨迹倒放。':'目标沿原轨迹正放。')+' 切到「分割叠加」可检查选区。']};
+ if(L?.repairs)tips.clean=compareRepair?['三屏同步 · 背景修复','从上到下依次为中值、快速、精细。拖动进度条或按左右键逐帧查看。']:
+ [repairNames[repairMode]+' · 背景修复',{base:'整段使用同一张中值背景图。',fast:'对齐镜头后，优先融合能露出更多背景的参考帧。',fine:'局部光流、亮度修正、PatchMatch 补洞和相邻帧融合。',ai:L.repairs.ai?.aiPixels===0?'背景参考充足，沿用精细模式，未调用 ProPainter。':'ProPainter 仅补参考帧不足的区域，耗时含精细修复。仅限非商业。'}[repairMode]];
  $('tip').textContent=tips[view][0];$('more').textContent=tips[view][1];draw()
 }
 function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
@@ -190,6 +264,18 @@ async function pixels(str,png=false){
 async function masks(m,cached){
  let pack={...m,cached,plate:(await pixels(m.plate)).data,masks:[]};
  for(let a of m.masks)pack.masks.push((await pixels(a,true)).data);
+ if(m.layers){
+  pack.layers=[];
+  for(const a of m.layers)pack.layers.push((await pixels(a,true)).data);
+ }
+ if(m.repairs){
+  pack.repairs={};
+  for(const [id,mode] of Object.entries(m.repairs)){
+   const patches=[];
+   for(const p of mode.patches)patches.push(p?{x:p[0],y:p[1],im:await pixels(p[2])}:null);
+   pack.repairs[id]={seconds:mode.seconds,aiPixels:mode.aiPixels,patches};
+  }
+ }
  return pack
 }
 async function load(data,title,isExample){
@@ -202,20 +288,66 @@ async function load(data,title,isExample){
  $('seek').max=$('offset').max=n-1;key='edge';resetSpeed();
  info={seed:data.seed||0,box:data.box||null,points:(data.points||[]).slice(),labels:(data.labels||[]).slice()};
  for(let id in data.models)results[id]=await masks(data.models[id],true);
- negative=false;view=isExample?'effect':'original';$('reload').hidden=!live;show();play(isExample)
+ protecting=false;guardInfo=blankPrompt();
+ repairMode=data.protect?'fine':'fast';compareRepair=!!data.compareCrop&&!data.protect;
+ if(data.protect)frame=Math.min(36,n-1);
+ if(compareRepair)frame=Math.min(n-1,31);
+ negative=false;view=(compareRepair||data.protect)?'clean':isExample?'effect':'original';$('reload').hidden=!live;show();play(isExample&&!compareRepair&&!data.protect)
 }
-function compose(v){
+function compose(v,mode=repairMode){
  const a=imgs[frame],L=cur();if(v==='original'||!L)return a;
  let z=target();if(z===frame&&v==='effect')return a;
  let d=rendered.data,o=a.data,fg=imgs[z].data,m=L.masks[frame],b=L.plate,other=L.masks[z];
+ const layer=L.layers?.[frame];
+ if(layer&&(v==='depth'||v==='layers')){
+  for(let i=0;i<d.length;i+=4){
+   const overlay=layer[i]?[255,133,38]:[182,127,255];
+   const weight=layer[i] ? .92 : .57*layer[i+1]/255;
+   for(let j=0;j<3;j++)d[i+j]=v==='depth'?layer[i+2]:o[i+j]*(1-weight)+overlay[j]*weight;
+   d[i+3]=255
+  }
+  return rendered
+ }
+ const patch=L.repairs?.[mode]?.patches[frame];
+ if(patch){
+   // Keep a single scratch plate. A decoded crop covers all erased pixels.
+   if(!L.scratch)L.scratch=new Uint8ClampedArray(b.length);
+   const {x,y,im}=patch;
+   L.scratch.set(b);
+   const stride=im.width*4;
+   for(let row=0;row<im.height;row++)
+     L.scratch.set(im.data.subarray(row*stride,(row+1)*stride),((row+y)*w+x)*4);
+   b=L.scratch
+ }
  for(let i=0;i<d.length;i+=4){
    let r=m[i+1]/255,k=v==='clean'?0:other[i+2]/255;
    if(v==='mask'){r=m[i]/400;d[i]=o[i]*(1-r)+45*r;d[i+1]=o[i+1]*(1-r)+255*r;d[i+2]=o[i+2]*(1-r)+191*r}
    else if(r===0&&k===0){d[i]=o[i];d[i+1]=o[i+1];d[i+2]=o[i+2]}
    else for(let j=i;j<i+3;j++)d[j]=(o[j]*(1-r)+b[j]*r)*(1-k)+fg[j]*k;
+   if(layer&&layer[i+1]&&v!=='mask'){
+     const protect=layer[i+1]/255;
+     for(let j=0;j<3;j++)d[i+j]=d[i+j]*(1-protect)+o[i+j]*protect;
+   }
    d[i+3]=255
  }
  return rendered
+}
+function repairComparison(){
+ const count=3, height=h/count;
+ const tile=cur().repairs.fast.patches[frame];
+ const mid=tile?tile.y+tile.im.height/2:h/2;
+ const [x,y,cw,ch]=source.compareCrop||[0,clamp(mid-height/2,0,h-height),w,height];
+ const c=canvas(w,h),g=c.getContext('2d');
+ const size=Math.max(12,Math.round(w*.018));
+ ['base','fast','fine'].forEach((id,j)=>{
+  g.putImageData(compose('clean',id),0,0);
+  ctx.drawImage(c,x,y,cw,ch,0,j*height,w,height);
+  ctx.fillStyle='#090e15da';ctx.fillRect(9,j*height+9,size*4.4,size*1.8);
+  ctx.fillStyle=['#f3f3f5','#7df1cd','#c7b5ff'][j];
+  ctx.font='600 '+size+'px sans-serif';ctx.fillText(repairNames[id],17,j*height+size*1.25+9);
+  ctx.fillStyle='#14191f';ctx.fillRect(0,j*height,w,2)
+ });
+ c.width=c.height=1
 }
 function dual(){
  ctx.fillStyle='#090b0f';ctx.fillRect(0,0,w,h);
@@ -232,14 +364,15 @@ function dual(){
 }
 function annotations(){
  if(view!=='original'||!live)return;
+ const info=chosen();
  if(frame!==info.seed&&!startPoint)return;
  let box=info.box;
- if(box){ctx.strokeStyle='#7cfad6';ctx.lineWidth=2;ctx.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1])}
- info.points.forEach(([x,y],i)=>{ctx.beginPath();ctx.arc(x,y,Math.max(4,w/110),0,2*Math.PI);ctx.fillStyle=info.labels[i]?'#77ecbb':'#ff8059';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#12202a';ctx.stroke()})
+ if(box){ctx.strokeStyle=protecting?'#cc99ff':'#7cfad6';ctx.lineWidth=2;ctx.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1])}
+ info.points.forEach(([x,y],i)=>{ctx.beginPath();ctx.arc(x,y,Math.max(4,w/110),0,2*Math.PI);ctx.fillStyle=info.labels[i]?(protecting?'#cc99ff':'#77ecbb'):'#ff8059';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#12202a';ctx.stroke()})
 }
 function draw(){
  if(!imgs.length)return;
- if(view==='both')dual();else ctx.putImageData(compose(view),0,0);annotations();
+ if(compareRepair&&cur()?.repairs)repairComparison();else if(view==='both')dual();else ctx.putImageData(compose(view),0,0);annotations();
  range('seek',frame);range('offset',target());$('stamp').textContent=fmt(frame)+' / '+fmt(n);$('at').textContent='第 '+(frame+1)+' 帧';$('mark').textContent=fmt(target());$('frameInfo').textContent=(frame+1)+' / '+n;
  let m=cur()?.masks[frame];if(m){let count=0;for(let i=0;i<m.length;i+=4)if(m[i])count++;$('area').textContent=(count*400/m.length).toFixed(1)+'%'}else $('area').textContent='—'
 }
@@ -252,7 +385,7 @@ $('play').onclick=()=>play(!running);$('back').onclick=()=>{frame=0;draw();play(
 $('seek').oninput=e=>{play(false);frame=+e.target.value;draw()};
 $('offset').oninput=e=>{play(false);bias=+e.target.value-frame*dir*rate;if(cur())setView('effect');else draw()};
 $('min').onclick=()=>{negative=!negative;play(false);setView('original')};
-function wipe(){info={seed:frame,box:null,labels:[],points:[]};results={};negative=false}
+function wipe(){if(protecting)guardInfo=blankPrompt();else info=blankPrompt();results={};negative=false}
 $('clear').onclick=()=>{wipe();play(false);setView('original')};
 function xy(e){let r=can.getBoundingClientRect();return [clamp(Math.round((e.clientX-r.left)*w/r.width),0,w-1),clamp(Math.round((e.clientY-r.top)*h/r.height),0,h-1)]}
 can.onpointerdown=e=>{
@@ -267,9 +400,10 @@ can.onpointermove=e=>{
 can.onpointercancel=()=>{startPoint=null;draw()};
 can.onpointerup=e=>{
  if(!startPoint)return;let box=dragBox(e);startPoint=null;
- if(dragged&&box[2]-box[0]>6&&box[3]-box[1]>6){wipe();info.box=box}
+ if(dragged&&box[2]-box[0]>6&&box[3]-box[1]>6){wipe();chosen().box=box}
  else{
-  if(frame!==info.seed||view!=='original')wipe();
+  if(frame!==chosen().seed||view!=='original')wipe();
+  const info=chosen();
   if(info.points.length>=20){tell('请清空后重新选点');return}
   results={};info.points.push(xy(e));info.labels.push(negative?0:1)
  }
@@ -286,7 +420,7 @@ $('cancel').onclick=()=>abort?.abort();$('busy').oncancel=e=>{e.preventDefault()
 $('run').onclick=async()=>{
  task(names[key]+' · 双向追踪');
  try{
-  let a=await fetch('/run',{method:'POST',signal:abort.signal,headers:{'Content-Type':'application/json','X-Job':TOKEN},body:JSON.stringify({...info,key,frames:source.frames})});
+  let a=await fetch('/run',{method:'POST',signal:abort.signal,headers:{'Content-Type':'application/json','X-Job':TOKEN},body:JSON.stringify({...info,key,frames:source.frames,repairModes:$('enableModes').checked,protect:marked(guardInfo)?guardInfo:null,depth:$('depthMode').checked,propainter:$('aiMode').checked})});
   if(!a.ok)throw Error(a.status===409?'上一个任务还在结束，请稍后重试':'服务不可用，请重启本机推理版');
   let reader=a.body.getReader(),buf='',dec=new TextDecoder(),result;
   for(;;){let x=await reader.read();if(x.done)break;buf+=dec.decode(x.value,{stream:true});let lines=buf.split('\n');buf=lines.pop();
@@ -295,6 +429,7 @@ $('run').onclick=async()=>{
   }
   if(!result)throw Error('未返回结果，请检查本机服务');let L=await masks(result,false);
   if(abort.signal.aborted)return;results[key]=L;
+  repairMode=L.repairs?.ai?'ai':L.repairs?'fine':'base';
   frame=info.seed;resetSpeed();setView('mask');play(true);if(!L.found)tell('没有检测到前景，请换一个轮廓更清楚的提示框')
  }catch(e){tell(abort.signal.aborted?'本次任务已取消':e.message)}finally{finish()}
 };

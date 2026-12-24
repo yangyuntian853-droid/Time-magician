@@ -6,3 +6,7 @@ __pycache__/
 models/*.pt
 models/*.part
 *.log
+models/ProPainter/
+models/pp-weights/
+models/depth-small/
+tests/shenzhou/.*.cache

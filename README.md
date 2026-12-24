@@ -4,6 +4,12 @@
 
 [分割实测视频](demo.mp4) · [海岸列车原片](source.mp4) · [操作说明与模型来源](使用说明.md)
 
+## 神州站实拍 · 背景修复与前景保护
+
+[打开交互实测](tests/shenzhou/advanced.html) · [对比视频](tests/shenzhou/advanced.mp4) · [实测数据](tests/shenzhou/advanced.json)
+
+交互页默认停在第 37 帧。切换「残影与保护」「相对深度」查看图层，切回「背景修复」比较精细模式与 ProPainter。自动补选和 PatchMatch 随主程序提供，深度估计及 ProPainter 需另装可选模型，见[使用说明](使用说明.md)。ProPainter 仅限非商业使用。
+
 ## 直接体验
 
 在 GitHub 选择 **Code → Download ZIP**，解压后用浏览器打开 **index.html**。示例内置两个模型在 48 帧上的推理结果，无需安装或联网。选择「蒙版对比」查看轮廓，切到「变速成片」体验定格、倒放或变速。

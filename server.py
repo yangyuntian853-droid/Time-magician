@@ -54,9 +54,33 @@ class Handler(BaseHTTPRequestHandler):
                 def progress(n,total):push(done=n,total=total)
                 masks,secs=track(tmp,key,seed,req.get('box'),req.get('points'),req.get('labels'),progress)
                 push(status='正在用未遮挡帧重建背景…')
-                result=package(np.stack(frames),masks,secs)
+                images=np.stack(frames)
+                protection=req.get('protect')
+                use_z=req.get('depth') is True
+                use_ai=req.get('propainter') is True
+                if req.get('repairModes') is True or protection or use_z or use_ai:
+                    from enhance import enhance
+                    manual=np.zeros_like(masks)
+                    if protection:
+                        seed2=int(protection['seed'])
+                        if not 0<=seed2<len(data):
+                            raise ValueError('保护帧超出范围')
+                        def monitor(i,total):
+                            push(status=f'独立追踪保护区域 · {i} / {total}')
+                        manual,_=track(tmp,key,seed2,protection.get('box'),
+                                       protection.get('points'),protection.get('labels'),monitor)
+                    def update(mode,i,total):
+                        label={'fast':'快速修复','fine':'精细修复和 PatchMatch'}.get(mode,mode)
+                        push(status=f'{label} · {i+1} / {total}')
+                    result=enhance(images,masks,secs,manual,use_z,use_ai,update)
+                else:
+                    result=package(images,masks,secs)
             push(result=result)
         except (BrokenPipeError,ConnectionResetError):pass
+        except (FileNotFoundError,ImportError):
+            traceback.print_exc()
+            if sent:push(error='修复模型或依赖缺失，请按使用说明运行修复模型安装命令。')
+            else:self.reply(b'Invalid request',400)
         except Exception:
             traceback.print_exc()
             if sent:push(error='推理失败，请检查终端日志，或缩短片段后再试。')
